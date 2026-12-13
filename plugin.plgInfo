@@ -1,0 +1,15 @@
+Author: ACNL-ULTIMATE
+Version:
+  Major: 0
+  Minor: 1
+  Revision: 0
+Targets: [ 0x00086200, 0x00198D00 ] # Low TitleId: とび森(JPN無印) / とび森amiibo+(JPN)
+Title: ACNL ULTIMATE
+Summary: とびだせ どうぶつの森 用 日本語チートプラグイン
+Description: |
+  とびだせ どうぶつの森 (JPN) 向けの日本語メニュー式プラグイン。
+  第1弾: ビルド基盤 + メニュー骨格 + メモリツール。
+Compatibility: Any
+# Luma3DS plugin loader accepts 2MiB / 5MiB / 10MiB.
+MemorySize: 5MiB
+UsePrivateMemory: false
