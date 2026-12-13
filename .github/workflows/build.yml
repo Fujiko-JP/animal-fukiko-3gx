@@ -1,0 +1,28 @@
+name: Build 3GX
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # devkitARM + libctru + CTRPluginFramework 0.8.0 + 3gxtool が
+      # 全部入りのイメージ。外部URLからの取得は一切不要。
+      - name: Build .3gx
+        run: |
+          docker run --rm -v "$PWD":/src -w /src pablomk7/libctrpf:0.8.0 make
+
+      - name: Show output
+        run: ls -l ACNL_Plugin.3gx
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ACNL_Plugin-3gx
+          path: ACNL_Plugin.3gx
+          if-no-files-found: error
